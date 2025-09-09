@@ -1,0 +1,21 @@
+{
+  "name": "click2money-webmaster-api",
+  "version": "1.0.0",
+  "main": "Click2moneyApi.js",
+  "description": "click2money API integration",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nebaz/click2money-webmaster-api.git"
+  },
+  "homepage": "http://github.com/nebaz/click2money-webmaster-api",
+  "author": "Nebaz <nebaz@ya.ru>",
+  "license": "MIT",
+  "keywords": [
+    "click2money",
+    "webmaster",
+    "api"
+  ],
+  "dependencies": {
+    "node-fetch": "~2.6.9"
+  }
+}

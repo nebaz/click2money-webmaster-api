@@ -1,6 +1,6 @@
 {
   "name": "click2money-webmaster-api",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "main": "Click2moneyApi.js",
   "description": "click2money API integration",
   "repository": {

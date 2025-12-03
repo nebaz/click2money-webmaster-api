@@ -22,7 +22,7 @@ npm install --save click2money-webmaster-api
 * createStream(int offerId): Object
 * apiRequest(method, params) - native click2money api request
 
-##How to get token
+## How to get token
 You need to login to c2m official site and grab token from request
 
 POST https://api2.click2.money/api/v2.1/Auth/Login

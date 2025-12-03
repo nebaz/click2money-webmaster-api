@@ -1,15 +1,12 @@
 const fetch = require('node-fetch');
-const LOGIN_URL = 'https://keycloak.click2.money/realms/production/protocol/openid-connect/token';
 const API_URL = 'https://api2.click2.money/api/v2/';
 const LIMIT = 100;
 
 class Click2moneyApi {
 
-  constructor(userId, email, password) {
+  constructor(userId, token) {
     this.userId = userId;
-    this.email = email;
-    this.password = password;
-    this.token = null;
+    this.token = token;
   }
 
   #formatDate(timestamp) {
@@ -66,12 +63,23 @@ class Click2moneyApi {
     do {
       filter.pageNumber = page;
       apiData = await this.apiRequest(method, {filter});
-      if (apiData.ok && Array.isArray(apiData?.result.items)) {
+      if (!apiData.ok) {
+        return apiData;
+      }
+      if (Array.isArray(apiData?.result.items)) {
         result = result.concat(apiData.result.items);
         page++;
       }
-    } while (page * LIMIT < apiData.result.itemsCount);
+    } while (page * LIMIT < apiData?.result.itemsCount);
     return {ok: true, result};
+  }
+
+  async getOfferLinkByOfferId(offerId) {
+    let links = await this.getOfferLinksByOfferId(offerId);
+    if (!links.ok) {
+      return links;
+    }
+    return {ok: true, result: links.result[0].link};
   }
 
   async getOfferLinksByOfferId(offerId) {
@@ -151,8 +159,12 @@ class Click2moneyApi {
     return {ok: false, errorMessage};
   }
 
+  /**
+   * @Deprecated
+   */
   async #login() {
     try {
+      const LOGIN_URL = 'https://keycloak.click2.money/realms/production/protocol/openid-connect/token';
       let result = await (await fetch(LOGIN_URL, {
         method: 'POST',
         headers: {'Content-Type': 'application/x-www-form-urlencoded'},
@@ -173,12 +185,6 @@ class Click2moneyApi {
 
   async apiRequest(method, params) {
     // console.info('Click2moneyApiRequest', new Date().toLocaleString(), method, params);
-    if (!this.token) {
-      let login = await this.#login();
-      if (!login.ok) {
-        return {ok: false, errorMessage: 'failed to login'};
-      }
-    }
     try {
       let result = await (await fetch(API_URL + method, {
         method: 'POST',

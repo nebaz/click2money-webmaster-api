@@ -91,12 +91,15 @@ class Click2moneyApi {
     };
     let {ok, result, errorMessage} = await this.apiRequest(method, params);
     if (ok && Array.isArray(result?.items)) {
-      result.items = result.items.filter(it => !it.archived);
+      result.items = result.items.filter(it => !it.archived && it.offers?.[0].allowed);
       if (!result.items.length) {
         await this.createStream(offerId);
         ({ok, result} = await this.apiRequest(method, params));
+        result.items = result.items.filter(it => !it.archived && it.offers?.[0].allowed);
       }
-      return {ok, result: result.items.map(it => ({channelId: it.id, link: 'https://ldrdct.net/go/' + it.displayId}))};
+      if (result.items.length) {
+        return {ok, result: result.items.map(it => ({channelId: it.id, link: 'https://ldrdct.net/go/' + it.displayId}))};
+      }
     }
     return {ok: false, errorMessage};
   }
@@ -149,14 +152,18 @@ class Click2moneyApi {
 
   async createStream(offerId) {
     let {result: offers} = await this.getOffersData([offerId]);
-    let landingId = offers?.[0].landingPages?.[0].id;
+    if (!offers.length) {
+      return {ok: false};
+    }
+    let landingId = offers[0].landingPages?.[0].id;
     let method = 'Stream/Create';
     let params = {landingPages: {[offerId]: [landingId]}};
     let {ok, result, errorMessage} = await this.apiRequest(method, params);
     if (ok && result?.success) {
-      return {ok: true};
+      return {ok};
+    } else {
+      return {ok, errorMessage};
     }
-    return {ok: false, errorMessage};
   }
 
   /**

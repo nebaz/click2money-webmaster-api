@@ -1,4 +1,3 @@
-const fetch = require('node-fetch');
 const API_URL = 'https://api2.click2.money/api/v2/';
 const LIMIT = 100;
 
@@ -118,6 +117,7 @@ class Click2moneyApi {
         pageNumber: 0,
         currencyId: 10,
         webFields: {},
+        sortColumns: [],
         itemsPerPage: LIMIT
       }
     };

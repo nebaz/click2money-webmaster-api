@@ -1,6 +1,6 @@
 {
   "name": "click2money-webmaster-api",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "main": "Click2moneyApi.js",
   "description": "click2money API integration",
   "repository": {
@@ -16,6 +16,5 @@
     "api"
   ],
   "dependencies": {
-    "node-fetch": "~2.6.9"
   }
 }
